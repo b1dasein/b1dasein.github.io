@@ -49,6 +49,38 @@ nav a:hover { color: #222222; }
     min-height: 100vh;
 }
 .page-section.active { display: block; }
+.signature-strip {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1001;
+    height: 32px;
+    overflow: hidden;
+    background: #59ff32;
+    color: #111;
+    line-height: 32px;
+}
+body:has(#home.active) nav { top: 32px; }
+#home.active { padding-top: 132px; }
+.signature-track {
+    display: flex;
+    width: max-content;
+    animation: signature-left 24s linear infinite;
+}
+.signature-track span {
+    min-width: 100vw;
+    padding-inline: 1.5rem;
+    white-space: nowrap;
+}
+.signature-track a { color: inherit; }
+.signature-strip:hover .signature-track { animation-play-state: paused; }
+.signature-strip:focus-within .signature-track { animation: none; }
+.signature-strip:focus-within span:first-child { min-width: 0; max-width: 100vw; padding-inline: 4px; font-size: clamp(10px, 2.8vw, 16px); }
+@keyframes signature-left { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+    .signature-track { animation: none; }
+    .signature-track span { padding-inline: 4px; font-size: clamp(10px, 2.8vw, 16px); }
+    .signature-track span[aria-hidden] { display: none; }
+}
 .section-header { margin-bottom: 40px; padding-left: 16px; border-left: 4px solid #222222; }
 .section-header h2 {
     font-size: 26px;
